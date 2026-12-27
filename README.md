@@ -6,6 +6,8 @@
 [![GitHub stars](https://img.shields.io/github/stars/harshtapaniya/super_icons_plus?style=social)](https://github.com/harshtapaniya/super_icons_plus)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/harshtapaniya/super_icons_plus/blob/main/LICENSE)
 
+![super_icons_plus Banner](https://raw.githubusercontent.com/harshtapaniya/super_icons_plus/main/screenshots/banner.png)
+
 A curated, tree-shakeable Flutter icon library with **1,037 crisp vector icons** built for effortless use inside Flutter's native `Icon(...)` widget.
 
 ## Features

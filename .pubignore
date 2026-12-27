@@ -2,6 +2,7 @@
 build/
 .dart_tool/
 tool/
+screenshots/
 .idea/
 *.iml
 example/build/
