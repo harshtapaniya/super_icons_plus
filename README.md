@@ -30,7 +30,7 @@ Or add it directly to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  super_icons_plus: ^0.0.1
+  super_icons_plus: ^0.0.2
 ```
 
 ## Usage
