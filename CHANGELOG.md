@@ -1,3 +1,8 @@
+## 0.0.3
+
+* Upgraded README preview banner to 4K (`3840x1920`) resolution.
+* Simplified `example/lib/main.dart` for cleaner code display on `pub.dev`.
+
 ## 0.0.2
 
 * Added visual showcase banner and updated `README.md` documentation for `pub.dev`.
