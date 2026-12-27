@@ -1,0 +1,29 @@
+name: super_icons_plus
+description: "A curated, tree-shakeable Flutter icon library with 1,037 crisp vector icons ready for Icon(), designed for multi-pack expansion."
+version: 0.0.1
+repository: https://github.com/harshtapaniya/super_icons_plus
+issue_tracker: https://github.com/harshtapaniya/super_icons_plus/issues
+topics:
+  - icons
+  - icon-pack
+  - ui
+  - widgets
+
+environment:
+  sdk: ^3.14.4
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  fonts:
+    - family: SuperIcons
+      fonts:
+        - asset: assets/fonts/SuperIcons.ttf

@@ -1,0 +1,10 @@
+# Exclude local build artifacts, tooling, raw SVGs, and IDE metadata from pub.dev uploads.
+build/
+.dart_tool/
+tool/
+.idea/
+*.iml
+example/build/
+example/.dart_tool/
+example/.idea/
+example/*.iml
