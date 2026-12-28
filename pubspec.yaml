@@ -1,6 +1,7 @@
 name: super_icons_plus
 description: "All-in-one Flutter icon master package with 57,300+ icons & flags across 22 packs: SuperIcons, Cupertino, Material Symbols, Iconsax, Lucide, Brands, Flags & more."
 version: 1.0.0
+homepage: https://harshtapaniya.github.io/super_icons_plus/
 repository: https://github.com/harshtapaniya/super_icons_plus
 issue_tracker: https://github.com/harshtapaniya/super_icons_plus/issues
 topics:

@@ -1,6 +1,8 @@
-# Exclude local build artifacts, tooling, raw SVGs, and IDE metadata from pub.dev uploads.
+# Exclude local build artifacts, tooling, docs site, raw SVGs, and IDE metadata from pub.dev uploads.
 build/
 .dart_tool/
+.github/
+docs/
 tool/
 screenshots/
 .idea/

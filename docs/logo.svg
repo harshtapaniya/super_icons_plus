@@ -1,0 +1,47 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgSquircle" x1="24" y1="16" x2="232" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2C2C32"/>
+      <stop offset="55%" stop-color="#18181C"/>
+      <stop offset="100%" stop-color="#0B0B0E"/>
+    </linearGradient>
+    <linearGradient id="glassRim" x1="128" y1="8" x2="128" y2="248" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="blueAccent" x1="138" y1="54" x2="206" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#409CFF"/>
+      <stop offset="100%" stop-color="#0071E3"/>
+    </linearGradient>
+    <linearGradient id="glyphWhite" x1="56" y1="56" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D4D4D8"/>
+    </linearGradient>
+    <radialGradient id="topSheen" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(88 42) rotate(55) scale(165)">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Liquid Glass Dark Squircle -->
+  <rect x="10" y="10" width="236" height="236" rx="58" fill="url(#bgSquircle)"/>
+  <rect x="10" y="10" width="236" height="236" rx="58" fill="url(#topSheen)"/>
+  <rect x="11.5" y="11.5" width="233" height="233" rx="56.5" stroke="url(#glassRim)" stroke-width="3"/>
+
+  <!-- Top-Left: Geometric Rounded Tile (Icon Grid Symbol) -->
+  <rect x="54" y="54" width="64" height="64" rx="18" fill="url(#glyphWhite)"/>
+  <rect x="70" y="70" width="32" height="32" rx="9" fill="#18181C"/>
+
+  <!-- Bottom-Left: Minimal Vector Node Tile -->
+  <rect x="54" y="138" width="64" height="64" rx="18" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.34)" stroke-width="3"/>
+  <circle cx="86" cy="170" r="14" fill="url(#glyphWhite)"/>
+
+  <!-- Bottom-Right: Dual-Tone Vector Diamond Tile -->
+  <rect x="138" y="138" width="64" height="64" rx="18" fill="url(#glyphWhite)"/>
+  <path d="M170 154L186 170L170 186L154 170L170 154Z" fill="#0071E3"/>
+
+  <!-- Top-Right: Vibrant System Blue Plus (+) Hub -->
+  <rect x="138" y="54" width="64" height="64" rx="32" fill="url(#blueAccent)"/>
+  <path d="M170 72V100M156 86H184" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -8,6 +8,7 @@
     * `BootstrapIcons` (2,078), `BoxIcons` (1,634), `ClarityIcons` (1,105), `EvaIcons` (490), `HeroIcons` (648), `Iconsax` (2,298), `IonIcons` (1,357), `MingCuteIcons` (3,322), `LucideIcons` (2,537), `FontAwesomeIcons` (2,883), `TablerIcons` (7,129), `RemixIcons` (3,229), `PhosphorIcons` (3,024), `LineAwesomeIcons` (1,555), `OctIcons` (368), `FeatherIcons` (287), `AntDesignIcons` (698), and `BrandIcons` / Simple Icons (3,480)
   * Preserved all 1,037 core `SuperIcons` constants (`SuperIcons.home01`, `SuperIcons.activity`, etc.) for full backwards compatibility.
   * Added `THIRD_PARTY_LICENSES.md` with full attributions.
+  * Launched **Live Web Icon Search Explorer** at https://harshtapaniya.github.io/super_icons_plus/ with category filters, dark mode, and one-click code copy.
 
 ## 0.0.3
 

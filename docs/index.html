@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SuperIcons+ — Flutter Icons &amp; Country Flags Explorer</title>
+  <meta name="description" content="Search and copy 57,297+ crisp Flutter vector icons and 278 multi-color country flags across 22 packs. Created by Harsh Tapaniya." />
+  <meta name="author" content="Harsh Tapaniya" />
+  <meta property="og:title" content="SuperIcons+ — 57,297+ Flutter Icons &amp; Country Flags" />
+  <meta property="og:description" content="All-in-one tree-shakeable Flutter icon &amp; flag explorer by Harsh Tapaniya." />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dark-theme">
+  <div id="drawerBackdrop" class="backdrop hidden" aria-hidden="true"></div>
+
+  <div class="layout">
+    <!-- Left Navigation Rail -->
+    <aside id="sidebar" class="rail" aria-label="Library Navigation">
+      <div class="rail-header">
+        <a class="brand" href="#top" id="brandReset">
+          <img src="logo.svg" alt="SuperIcons+" width="34" height="34" class="brand-logo" />
+          <div class="brand-text">
+            <div class="brand-title-line">
+              <span class="brand-name">SuperIcons+</span>
+              <span class="brand-ver">v1.0</span>
+            </div>
+            <span class="brand-sub" id="totalStatsLabel">57,297 icons · 22 packs</span>
+          </div>
+        </a>
+        <button id="mobileCloseBtn" class="icon-btn mobile-only" type="button" aria-label="Close navigation">×</button>
+      </div>
+
+      <div class="rail-tabs" role="tablist" aria-label="Filter mode">
+        <button id="tabCategories" class="rail-tab active" type="button">Categories</button>
+        <button id="tabPacks" class="rail-tab" type="button">Packs (22)</button>
+      </div>
+
+      <nav id="categoryList" class="rail-list" aria-label="Categories"></nav>
+      <nav id="packList" class="rail-list hidden" aria-label="Packs"></nav>
+
+      <div class="rail-footer">
+        <a href="https://github.com/harshtapaniya" target="_blank" rel="noopener">By Harsh Tapaniya ↗</a>
+        <button id="openLicensesRailBtn" class="rail-legal-btn" type="button">MIT &amp; Licenses</button>
+      </div>
+    </aside>
+
+    <!-- Center Workspace (Top Bar + Toolbar + Grid) -->
+    <div id="top" class="workspace-col">
+      <header class="header">
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+
+        <div class="search-box">
+          <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search 57,297 icons & flags (e.g. wallet, flutter, rocket, india)..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="searchClearBtn" class="search-clear hidden" type="button" aria-label="Clear search">×</button>
+          <kbd class="kbd" id="kbdHint">/</kbd>
+        </div>
+
+        <div class="header-actions">
+          <button id="themeToggleBtn" class="theme-switch" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+            <svg id="themeIconMoon" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg id="themeIconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <span id="themeToggleLabel">Light</span>
+          </button>
+          <a class="hdr-link" href="https://pub.dev/packages/super_icons_plus" target="_blank" rel="noopener">pub.dev ↗</a>
+          <a class="hdr-link" href="https://github.com/harshtapaniya/super_icons_plus" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </header>
+
+      <!-- Mobile Quick Category Strip -->
+      <div id="mobileCatBar" class="mobile-cat-strip mobile-only"></div>
+
+      <main class="canvas">
+        <div class="canvas-bar">
+          <div class="canvas-heading">
+            <h1 id="activeHeading">All Icons &amp; Flags</h1>
+            <span class="heading-count" id="resultsCountBadge">57,297</span>
+            <button id="clearFiltersChip" class="reset-link hidden" type="button">Reset filters</button>
+          </div>
+
+          <div class="canvas-tools">
+            <!-- Custom Sleek Pack Dropdown -->
+            <div class="dd-wrap" id="packDropdownWrap">
+              <button id="packDropdownBtn" class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <span class="dd-prefix">Pack:</span>
+                <span id="packDropdownLabel">All 22</span>
+                <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div id="packDropdownMenu" class="dd-menu hidden" role="listbox" aria-label="Select icon pack"></div>
+            </div>
+
+            <div class="tool-sep" aria-hidden="true"></div>
+
+            <!-- Clean Borderless Inline Size Control -->
+            <label class="inline-size" title="Preview icon size">
+              <span class="tool-lbl">Size</span>
+              <input id="sizeSlider" type="range" min="20" max="44" value="30" step="2" />
+              <span class="size-val" id="sizeValue">30px</span>
+            </label>
+
+            <div class="tool-sep" aria-hidden="true"></div>
+
+            <!-- Clean Inline Color Dots + Custom Picker -->
+            <div class="inline-colors" aria-label="Icon preview color">
+              <button class="c-dot dot-auto active" data-color="auto" title="Default contrast"></button>
+              <button class="c-dot" data-color="#0071E3" style="background:#0071E3" title="Blue"></button>
+              <button class="c-dot" data-color="#10B981" style="background:#10B981" title="Emerald"></button>
+              <button class="c-dot" data-color="#E11D48" style="background:#E11D48" title="Rose"></button>
+              <button class="c-dot" data-color="#F59E0B" style="background:#F59E0B" title="Amber"></button>
+              <label class="c-wheel-wrap" title="Pick custom hex color">
+                <input id="customColorInput" type="color" value="#6366F1" aria-label="Custom icon color" />
+                <span class="c-wheel" id="customWheelSwatch"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="packSnippetBanner" class="pack-note hidden">
+          <div>
+            <strong id="bannerClass"></strong>
+            <span id="bannerDesc"></span>
+          </div>
+          <button id="copyImportBtn" class="note-btn" type="button">Copy import</button>
+        </div>
+
+        <div id="loadingBar" class="progress-track">
+          <div class="progress-fill" id="loadingFill"></div>
+          <span id="loadingText">Loading packs…</span>
+        </div>
+
+        <div id="iconGrid" class="icon-grid"></div>
+
+        <div id="emptyState" class="empty-box hidden">
+          <p class="empty-t">No icons matched your search</p>
+          <p class="empty-d">Try simpler terms like <code>wallet</code>, <code>home</code>, <code>user</code>, or <code>india</code>.</p>
+          <button id="resetFiltersBtn" class="empty-reset" type="button">Show all icons</button>
+        </div>
+
+        <div id="loadMoreWrap" class="load-more hidden">
+          <button id="loadMoreBtn" class="more-btn" type="button">Load more icons</button>
+        </div>
+
+        <!-- Professional Author, Authority & Legal Footer -->
+        <footer class="site-footer" aria-label="Package credits and license">
+          <div class="footer-left">
+            <img src="logo.svg" alt="" width="24" height="24" class="footer-logo" />
+            <div class="footer-meta">
+              <div class="footer-title">
+                <strong>SuperIcons+</strong>
+                <span>Created &amp; maintained by <a href="https://github.com/harshtapaniya" target="_blank" rel="noopener">Harsh Tapaniya</a></span>
+              </div>
+              <div class="footer-sub">
+                Copyright © 2026 Harsh Tapaniya · Released under the <button id="openLicensesMitBtn" class="inline-legal-btn" type="button">MIT License</button> · Free for commercial &amp; personal Flutter apps.
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <button id="openLicensesFooterBtn" class="footer-btn" type="button">22 Pack Licenses</button>
+            <a href="https://pub.dev/packages/super_icons_plus" target="_blank" rel="noopener">pub.dev ↗</a>
+            <a href="https://github.com/harshtapaniya/super_icons_plus" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://github.com/harshtapaniya/super_icons_plus/issues" target="_blank" rel="noopener">Issues ↗</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Clean Refined Icon Inspector -->
+    <aside id="inspector" class="inspector hidden" aria-live="polite" aria-label="Selected icon details">
+      <div class="ins-top-bar">
+        <div class="ins-identity">
+          <div class="ins-preview-tile" id="inspectorPreview"></div>
+          <div class="ins-titles">
+            <div class="ins-title" id="insTitle"></div>
+            <div class="ins-sub">
+              <span id="insPack"></span>
+              <span>·</span>
+              <span id="insCat"></span>
+              <span>·</span>
+              <code id="insCodepoint"></code>
+            </div>
+          </div>
+        </div>
+        <button id="inspectorClose" class="ins-close" type="button" aria-label="Close details">×</button>
+      </div>
+
+      <div class="ins-block">
+        <div class="ins-label-row">
+          <span>Flutter Widget Code</span>
+          <span class="ins-hint">Click any row to copy</span>
+        </div>
+        <div class="snippet-list">
+          <button id="insCopyPrimary" class="code-item primary" type="button">
+            <code id="insCodePrimary"></code>
+            <span class="code-copy-pill">Copy</span>
+          </button>
+          <button id="insCopyStyled" class="code-item" type="button">
+            <code id="insCodeStyled"></code>
+            <span class="code-copy-pill">Copy</span>
+          </button>
+          <button id="insCopyExtra" class="code-item hidden" type="button">
+            <code id="insCodeExtra"></code>
+            <span class="code-copy-pill">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ins-block ins-preview-block">
+        <div class="ins-label-row">
+          <span>UI Preview</span>
+        </div>
+        <div class="ui-samples">
+          <span class="sample-btn" id="ctxBtnPreview">Continue</span>
+          <span class="sample-chip" id="ctxChipPreview">Category</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- About, Author & Open-Source Licenses Modal -->
+  <div id="licensesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="licensesModalTitle">
+    <div class="modal-card">
+      <div class="modal-hdr">
+        <div class="modal-hdr-left">
+          <img src="logo.svg" alt="" width="32" height="32" class="brand-logo" />
+          <div>
+            <h2 id="licensesModalTitle">SuperIcons+ · Author &amp; Licenses</h2>
+            <p>Created &amp; maintained by <strong>Harsh Tapaniya</strong> · Open-Source Flutter Package</p>
+          </div>
+        </div>
+        <button id="closeLicensesBtn" class="ins-close" type="button" aria-label="Close modal">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="author-card">
+          <div>
+            <div class="author-name">Harsh Tapaniya</div>
+            <div class="author-role">Author &amp; Maintainer · <code>super_icons_plus</code> v1.0.0</div>
+          </div>
+          <div class="author-links">
+            <a class="author-pill" href="https://github.com/harshtapaniya" target="_blank" rel="noopener">GitHub @harshtapaniya ↗</a>
+            <a class="author-pill" href="https://pub.dev/packages/super_icons_plus" target="_blank" rel="noopener">pub.dev Package ↗</a>
+          </div>
+        </div>
+
+        <div class="mit-box">
+          <div class="mit-head">
+            <strong>MIT License (Package Source)</strong>
+            <span>Copyright © 2026 Harsh Tapaniya</span>
+          </div>
+          <p>
+            Permission is hereby granted, free of charge, to use, copy, modify, merge, publish, and distribute
+            <code>super_icons_plus</code> in personal or commercial Flutter applications without restriction.
+          </p>
+        </div>
+
+        <div class="licenses-table-head">
+          <strong>Bundled Open-Source Packs (22 Packs · 57,297+ Assets)</strong>
+          <span>Each bundled pack retains its original permissive license</span>
+        </div>
+
+        <div class="licenses-table-wrap">
+          <table class="licenses-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Pack</th>
+                <th>Version</th>
+                <th>License</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody id="licensesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

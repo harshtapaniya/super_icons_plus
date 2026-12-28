@@ -3,12 +3,23 @@
 [![pub package](https://img.shields.io/pub/v/super_icons_plus.svg)](https://pub.dev/packages/super_icons_plus)
 [![pub points](https://img.shields.io/pub/points/super_icons_plus)](https://pub.dev/packages/super_icons_plus/score)
 [![likes](https://img.shields.io/pub/likes/super_icons_plus)](https://pub.dev/packages/super_icons_plus/score)
+[![Web Explorer](https://img.shields.io/badge/Icon%20Explorer-57%2C297%2B%20Icons-0071E3)](https://harshtapaniya.github.io/super_icons_plus/)
 [![GitHub stars](https://img.shields.io/github/stars/harshtapaniya/super_icons_plus?style=social)](https://github.com/harshtapaniya/super_icons_plus)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/harshtapaniya/super_icons_plus/blob/main/LICENSE)
 
 ![super_icons_plus Banner](https://raw.githubusercontent.com/harshtapaniya/super_icons_plus/main/screenshots/banner.png)
 
 An **all-in-one Flutter icon master package** bundling **57,301+ crisp vector icons & multi-color country flags across 22 dedicated packs** into a single dependency — ready for Flutter's native `Icon(...)` widget and `Flag(...)` widget.
+
+## Live Web Icon Search Explorer
+
+Find any icon or country flag in seconds before writing a single line of code:
+
+👉 **[Explore all 57,297+ Icons & Flags Live → https://harshtapaniya.github.io/super_icons_plus/](https://harshtapaniya.github.io/super_icons_plus/)**
+
+- **Search & Filter by 14 Categories or 22 Packs** (`UI & Controls`, `Finance & Commerce`, `Brands & Logos`, `Country Flags`, etc.)
+- **Live Preview Controls:** Switch Light/Dark theme, adjust icon size (`20–44px`), and test custom hex colors
+- **One-Click Copy:** Click any icon or flag to copy ready-to-paste `Icon(...)` / `Flag(...)` Dart code instantly
 
 ## Features
 
