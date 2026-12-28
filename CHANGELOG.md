@@ -1,3 +1,14 @@
+## 1.0.0
+
+* **Master Icon Package Upgrade (57,301+ Icons & Flags across 22 Dedicated Packs)**:
+  * Added **Material Symbols** (`MaterialSymbols`, Outlined/Rounded/Sharp) — 16,542 icons
+  * Added **Cupertino Icons** (`CupertinoIconsPlus`) — 1,322 iOS-style icons
+  * Added **278 Multi-Color Country & Region Flags** (`Flag`, `Flag.circle`, `Flag.fromCode`, `Flags`)
+  * Added 18 popular icon packs, each accessible via its own clean dedicated class:
+    * `BootstrapIcons` (2,078), `BoxIcons` (1,634), `ClarityIcons` (1,105), `EvaIcons` (490), `HeroIcons` (648), `Iconsax` (2,298), `IonIcons` (1,357), `MingCuteIcons` (3,322), `LucideIcons` (2,537), `FontAwesomeIcons` (2,883), `TablerIcons` (7,129), `RemixIcons` (3,229), `PhosphorIcons` (3,024), `LineAwesomeIcons` (1,555), `OctIcons` (368), `FeatherIcons` (287), `AntDesignIcons` (698), and `BrandIcons` / Simple Icons (3,480)
+  * Preserved all 1,037 core `SuperIcons` constants (`SuperIcons.home01`, `SuperIcons.activity`, etc.) for full backwards compatibility.
+  * Added `THIRD_PARTY_LICENSES.md` with full attributions.
+
 ## 0.0.3
 
 * Upgraded README preview banner to 4K (`3840x1920`) resolution.
