@@ -15,7 +15,7 @@ An **all-in-one Flutter icon master package** bundling **57,301+ crisp vector ic
 
 Find any icon or country flag in seconds before writing a single line of code:
 
-👉 **[Explore all 57,297+ Icons & Flags Live → https://harshtapaniya.github.io/super_icons_plus/](https://harshtapaniya.github.io/super_icons_plus/)**
+👉 **[Launch Interactive Icon Search Explorer →](https://harshtapaniya.github.io/super_icons_plus/)**
 
 - **Search & Filter by 14 Categories or 22 Packs** (`UI & Controls`, `Finance & Commerce`, `Brands & Logos`, `Country Flags`, etc.)
 - **Live Preview Controls:** Switch Light/Dark theme, adjust icon size (`20–44px`), and test custom hex colors

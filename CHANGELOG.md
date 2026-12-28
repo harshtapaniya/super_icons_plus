@@ -1,3 +1,7 @@
+## 1.0.1
+
+* Fixed Live Web Icon Explorer Markdown link in `README.md`.
+
 ## 1.0.0
 
 * **Master Icon Package Upgrade (57,301+ Icons & Flags across 22 Dedicated Packs)**:
