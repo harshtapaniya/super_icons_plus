@@ -1,3 +1,7 @@
+## 1.0.2
+
+* Added Dartdoc API documentation across all 22 icon and flag packs (`public_member_api_docs` enabled).
+
 ## 1.0.1
 
 * Fixed Live Web Icon Explorer Markdown link in `README.md`.
