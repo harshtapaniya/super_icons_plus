@@ -1,3 +1,7 @@
+## 1.0.3
+
+* Lowered minimum Dart SDK constraint from `^3.14.4` to `^3.5.0` (`>=3.5.0 <4.0.0`, matching `flutter: ">=3.24.0"`) for broader backward compatibility across stable Flutter & Dart releases.
+
 ## 1.0.2
 
 * Added Dartdoc API documentation across all 22 icon and flag packs (`public_member_api_docs` enabled).
