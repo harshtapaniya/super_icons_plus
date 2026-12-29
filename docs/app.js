@@ -1,5 +1,5 @@
 (() => {
-  const BATCH_SIZE = 96;
+  const BATCH_SIZE = 120;
 
   const CAT_ICONS = {
     all: { family: 'SuperIcons', cp: 0xe002 },
@@ -181,7 +181,7 @@
     const rules = [];
     for (const fam of fontFamilies) {
       rules.push(
-        `@font-face { font-family: '${fam}'; src: url('${assetBase}/fonts/${fam}.ttf') format('truetype'); font-display: swap; }`
+        `@font-face { font-family: '${fam}'; src: url('${assetBase}/fonts/${fam}.ttf') format('truetype'); font-display: block; }`
       );
     }
     const style = document.createElement('style');
@@ -189,9 +189,23 @@
     document.head.appendChild(style);
   }
 
+  function warmFontsForShard(shard) {
+    if (!document.fonts || !shard || !shard.families) return;
+    for (const fam of shard.families) {
+      document.fonts.load(`30px '${fam}'`).catch(() => {});
+    }
+  }
+
   function openMobileDrawer(open) {
     els.sidebar.classList.toggle('open', open);
     els.drawerBackdrop.classList.toggle('hidden', !open);
+    if (window.innerWidth <= 1024) {
+      els.sidebar.setAttribute('aria-hidden', String(!open));
+      els.sidebar.inert = !open;
+    } else {
+      els.sidebar.removeAttribute('aria-hidden');
+      els.sidebar.inert = false;
+    }
   }
 
   function toggleDropdown(force) {
@@ -214,6 +228,7 @@
       state.selectedPack = 'all';
     }
     openMobileDrawer(false);
+    window.scrollTo({ top: 0, behavior: 'auto' });
     rebuildSidebarAndDropdown();
     applyFilters(false);
   }
@@ -226,8 +241,13 @@
     }
     toggleDropdown(false);
     openMobileDrawer(false);
+    window.scrollTo({ top: 0, behavior: 'auto' });
     rebuildSidebarAndDropdown();
-    ensurePackLoaded(id).then(() => applyFilters(false));
+    ensurePackLoaded(id).then(() => {
+      const shard = state.packShards.get(id);
+      if (shard) warmFontsForShard(shard);
+      applyFilters(false);
+    });
   }
 
   function switchSidebarTab(tab) {
@@ -434,15 +454,37 @@
     for (let i = 2; i < ordered.length; i += 3) {
       const wave = ordered.slice(i, i + 3);
       await Promise.all(wave.map((id) => ensurePackLoaded(id)));
-      // Only update counts smoothly; only re-filter DOM if user is filtering/searching or grid has < BATCH_SIZE items
-      if (state.query.trim() || state.selectedCategory !== 'all' || state.selectedPack !== 'all' || state.renderedCount < BATCH_SIZE) {
-        applyFilters(true);
+      const viewingSpecificPack = state.selectedPack !== 'all';
+      if (viewingSpecificPack) {
+        if (wave.includes(state.selectedPack)) {
+          applyFilters(true);
+        }
+      } else if (state.query.trim() || state.selectedCategory !== 'all') {
+        const prevLen = state.filteredItems.length;
+        const nextResults = computeFiltered();
+        state.filteredItems = nextResults;
+        els.resultsCountBadge.textContent = nextResults.length.toLocaleString();
+        if (state.renderedCount < BATCH_SIZE && nextResults.length > prevLen) {
+          appendTiles(Math.min(BATCH_SIZE, nextResults.length));
+        } else {
+          updateLoadMoreLabel();
+        }
       } else {
         updateHeaderCountsOnly();
       }
       await new Promise((r) => setTimeout(r, 16));
     }
     updateHeaderCountsOnly();
+  }
+
+  function updateLoadMoreLabel() {
+    if (state.renderedCount < state.filteredItems.length) {
+      els.loadMoreWrap.classList.remove('hidden');
+      const rem = state.filteredItems.length - state.renderedCount;
+      els.loadMoreBtn.textContent = `Load more (${rem.toLocaleString()} left)`;
+    } else {
+      els.loadMoreWrap.classList.add('hidden');
+    }
   }
 
   function computeFiltered() {
@@ -473,11 +515,7 @@
   function updateHeaderCountsOnly() {
     state.filteredItems = computeFiltered();
     els.resultsCountBadge.textContent = state.filteredItems.length.toLocaleString();
-    if (state.renderedCount < state.filteredItems.length) {
-      els.loadMoreWrap.classList.remove('hidden');
-      const rem = state.filteredItems.length - state.renderedCount;
-      els.loadMoreBtn.textContent = `Load more (${rem.toLocaleString()} left)`;
-    }
+    updateLoadMoreLabel();
   }
 
   function applyFilters(preserveCount = false) {
@@ -577,7 +615,7 @@
       }, 900);
 
       const snippet = item.type === 'flag'
-        ? `Flag(Flags.${item.prop}, size: 28)`
+        ? `Flag(Flags.${item.prop}, size: ${state.iconSize})`
         : `Icon(${item.className}.${item.prop})`;
       copyText(snippet, `Copied ${snippet}`);
       openInspector(item);
@@ -596,14 +634,22 @@
     }
     els.iconGrid.appendChild(frag);
     state.renderedCount = end;
+    updateLoadMoreLabel();
+    scheduleAutoLoadCheck();
+  }
 
-    if (state.renderedCount < state.filteredItems.length) {
-      els.loadMoreWrap.classList.remove('hidden');
-      const rem = state.filteredItems.length - state.renderedCount;
-      els.loadMoreBtn.textContent = `Load more (${rem.toLocaleString()} left)`;
-    } else {
-      els.loadMoreWrap.classList.add('hidden');
-    }
+  let autoLoadRaf = 0;
+  function scheduleAutoLoadCheck() {
+    if (autoLoadRaf) return;
+    autoLoadRaf = requestAnimationFrame(() => {
+      autoLoadRaf = 0;
+      if (state.renderedCount <= 0 || state.renderedCount >= state.filteredItems.length) return;
+      if (els.loadMoreWrap.classList.contains('hidden')) return;
+      const rect = els.loadMoreWrap.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 550) {
+        appendTiles(state.renderedCount + BATCH_SIZE);
+      }
+    });
   }
 
   function openInspector(item) {
@@ -716,6 +762,7 @@
     els.searchInput.value = '';
     els.searchClearBtn.classList.add('hidden');
     els.kbdHint.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'auto' });
     rebuildSidebarAndDropdown();
     applyFilters(false);
   }
@@ -730,6 +777,7 @@
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
         state.query = els.searchInput.value;
+        window.scrollTo({ top: 0, behavior: 'auto' });
         applyFilters(false);
       }, 110);
     });
@@ -833,12 +881,21 @@
       if (e.target === els.licensesModal) toggleLicensesModal(false);
     });
 
+    window.addEventListener('scroll', scheduleAutoLoadCheck, { passive: true });
+    window.addEventListener('resize', scheduleAutoLoadCheck, { passive: true });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1024) {
+        els.sidebar.removeAttribute('aria-hidden');
+        els.sidebar.inert = false;
+      }
+    }, { passive: true });
+
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && state.renderedCount > 0 && state.renderedCount < state.filteredItems.length) {
-          appendTiles(state.renderedCount + BATCH_SIZE);
+        if (entries[0].isIntersecting) {
+          scheduleAutoLoadCheck();
         }
-      }, { rootMargin: '300px' });
+      }, { rootMargin: '500px' });
       obs.observe(els.loadMoreWrap);
     }
   }
