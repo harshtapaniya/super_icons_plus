@@ -4698,7 +4698,7 @@ abstract final class Iconsax {
 
   /// The `dashDashNavigationControlSpeedTransportationRouteBold` icon glyph.
   static const SuperIconData
-  dashDashNavigationControlSpeedTransportationRouteBold = IconData(
+      dashDashNavigationControlSpeedTransportationRouteBold = IconData(
     0xe29f,
     fontFamily: 'Iconsax',
     fontPackage: SuperIconsConfig.packageName,
@@ -4783,7 +4783,7 @@ abstract final class Iconsax {
 
   /// The `dentDentalCareToothbrushOralHygieneCheckupSmileBold` icon glyph.
   static const SuperIconData
-  dentDentalCareToothbrushOralHygieneCheckupSmileBold = IconData(
+      dentDentalCareToothbrushOralHygieneCheckupSmileBold = IconData(
     0xe2ab,
     fontFamily: 'Iconsax',
     fontPackage: SuperIconsConfig.packageName,
@@ -10440,7 +10440,7 @@ abstract final class Iconsax {
 
   /// The `ontologyKnowledgeStructureConceptMapRelationshipDataModel` icon glyph.
   static const SuperIconData
-  ontologyKnowledgeStructureConceptMapRelationshipDataModel = IconData(
+      ontologyKnowledgeStructureConceptMapRelationshipDataModel = IconData(
     0xe5d3,
     fontFamily: 'Iconsax',
     fontPackage: SuperIconsConfig.packageName,
@@ -10448,7 +10448,7 @@ abstract final class Iconsax {
 
   /// The `ontologyKnowledgeStructureConceptMapSemanticsInformationBold` icon glyph.
   static const SuperIconData
-  ontologyKnowledgeStructureConceptMapSemanticsInformationBold = IconData(
+      ontologyKnowledgeStructureConceptMapSemanticsInformationBold = IconData(
     0xe5d4,
     fontFamily: 'Iconsax',
     fontPackage: SuperIconsConfig.packageName,
@@ -15931,10 +15931,10 @@ abstract final class Iconsax {
   /// The `wingWingFlyFlightAircraftAerodynamicsWingspanBold` icon glyph.
   static const SuperIconData wingWingFlyFlightAircraftAerodynamicsWingspanBold =
       IconData(
-        0xe8e3,
-        fontFamily: 'Iconsax',
-        fontPackage: SuperIconsConfig.packageName,
-      );
+    0xe8e3,
+    fontFamily: 'Iconsax',
+    fontPackage: SuperIconsConfig.packageName,
+  );
 
   /// The `wingWing` icon glyph.
   static const SuperIconData wingWing = IconData(

@@ -49569,10 +49569,10 @@ abstract final class MaterialSymbols {
   /// The `airlineSeatIndividualSuiteOutlineRounded` icon glyph.
   static const SuperIconData airlineSeatIndividualSuiteOutlineRounded =
       IconData(
-        0xe0e3,
-        fontFamily: 'MaterialSymbolsRounded',
-        fontPackage: SuperIconsConfig.packageName,
-      );
+    0xe0e3,
+    fontFamily: 'MaterialSymbolsRounded',
+    fontPackage: SuperIconsConfig.packageName,
+  );
 
   /// The `airlineSeatIndividualSuiteRounded` icon glyph.
   static const SuperIconData airlineSeatIndividualSuiteRounded = IconData(
@@ -59391,10 +59391,10 @@ abstract final class MaterialSymbols {
   /// The `doNotDisturbOnTotalSilenceOutlineRounded` icon glyph.
   static const SuperIconData doNotDisturbOnTotalSilenceOutlineRounded =
       IconData(
-        0xe65e,
-        fontFamily: 'MaterialSymbolsRounded',
-        fontPackage: SuperIconsConfig.packageName,
-      );
+    0xe65e,
+    fontFamily: 'MaterialSymbolsRounded',
+    fontPackage: SuperIconsConfig.packageName,
+  );
 
   /// The `doNotDisturbOnTotalSilenceRounded` icon glyph.
   static const SuperIconData doNotDisturbOnTotalSilenceRounded = IconData(
@@ -64005,10 +64005,10 @@ abstract final class MaterialSymbols {
   /// The `formatTextdirectionVerticalOutlineRounded` icon glyph.
   static const SuperIconData formatTextdirectionVerticalOutlineRounded =
       IconData(
-        0xe8f1,
-        fontFamily: 'MaterialSymbolsRounded',
-        fontPackage: SuperIconsConfig.packageName,
-      );
+    0xe8f1,
+    fontFamily: 'MaterialSymbolsRounded',
+    fontPackage: SuperIconsConfig.packageName,
+  );
 
   /// The `formatTextdirectionVerticalRounded` icon glyph.
   static const SuperIconData formatTextdirectionVerticalRounded = IconData(
@@ -79784,10 +79784,10 @@ abstract final class MaterialSymbols {
   /// The `sentimentExtremelyDissatisfiedOutlineRounded` icon glyph.
   static const SuperIconData sentimentExtremelyDissatisfiedOutlineRounded =
       IconData(
-        0xf1bf,
-        fontFamily: 'MaterialSymbolsRounded',
-        fontPackage: SuperIconsConfig.packageName,
-      );
+    0xf1bf,
+    fontFamily: 'MaterialSymbolsRounded',
+    fontPackage: SuperIconsConfig.packageName,
+  );
 
   /// The `sentimentExtremelyDissatisfiedRounded` icon glyph.
   static const SuperIconData sentimentExtremelyDissatisfiedRounded = IconData(
@@ -81031,18 +81031,18 @@ abstract final class MaterialSymbols {
   /// The `signalCellularConnectedNoInternet0BarRounded` icon glyph.
   static const SuperIconData signalCellularConnectedNoInternet0BarRounded =
       IconData(
-        0xf271,
-        fontFamily: 'MaterialSymbolsRounded',
-        fontPackage: SuperIconsConfig.packageName,
-      );
+    0xf271,
+    fontFamily: 'MaterialSymbolsRounded',
+    fontPackage: SuperIconsConfig.packageName,
+  );
 
   /// The `signalCellularConnectedNoInternet4BarRounded` icon glyph.
   static const SuperIconData signalCellularConnectedNoInternet4BarRounded =
       IconData(
-        0xf272,
-        fontFamily: 'MaterialSymbolsRounded',
-        fontPackage: SuperIconsConfig.packageName,
-      );
+    0xf272,
+    fontFamily: 'MaterialSymbolsRounded',
+    fontPackage: SuperIconsConfig.packageName,
+  );
 
   /// The `signalCellularNodataOutlineRounded` icon glyph.
   static const SuperIconData signalCellularNodataOutlineRounded = IconData(
@@ -107241,10 +107241,10 @@ abstract final class MaterialSymbols {
   /// The `phoneInTalkWatchfaceIndicatorOutlineSharp` icon glyph.
   static const SuperIconData phoneInTalkWatchfaceIndicatorOutlineSharp =
       IconData(
-        0xe9f6,
-        fontFamily: 'MaterialSymbolsSharp',
-        fontPackage: SuperIconsConfig.packageName,
-      );
+    0xe9f6,
+    fontFamily: 'MaterialSymbolsSharp',
+    fontPackage: SuperIconsConfig.packageName,
+  );
 
   /// The `phoneInTalkWatchfaceIndicatorSharp` icon glyph.
   static const SuperIconData phoneInTalkWatchfaceIndicatorSharp = IconData(
@@ -110581,18 +110581,18 @@ abstract final class MaterialSymbols {
   /// The `signalCellularConnectedNoInternet0BarSharp` icon glyph.
   static const SuperIconData signalCellularConnectedNoInternet0BarSharp =
       IconData(
-        0xebd3,
-        fontFamily: 'MaterialSymbolsSharp',
-        fontPackage: SuperIconsConfig.packageName,
-      );
+    0xebd3,
+    fontFamily: 'MaterialSymbolsSharp',
+    fontPackage: SuperIconsConfig.packageName,
+  );
 
   /// The `signalCellularConnectedNoInternet4BarSharp` icon glyph.
   static const SuperIconData signalCellularConnectedNoInternet4BarSharp =
       IconData(
-        0xebd4,
-        fontFamily: 'MaterialSymbolsSharp',
-        fontPackage: SuperIconsConfig.packageName,
-      );
+    0xebd4,
+    fontFamily: 'MaterialSymbolsSharp',
+    fontPackage: SuperIconsConfig.packageName,
+  );
 
   /// The `signalWifiBadOutlineSharp` icon glyph.
   static const SuperIconData signalWifiBadOutlineSharp = IconData(

@@ -15115,10 +15115,10 @@ abstract final class PhosphorIcons {
   /// The `folderSimpleDashedFillFolderSimpleDottedFill` icon glyph.
   static const SuperIconData folderSimpleDashedFillFolderSimpleDottedFill =
       IconData(
-        0xec2a,
-        fontFamily: 'PhosphorFill',
-        fontPackage: SuperIconsConfig.packageName,
-      );
+    0xec2a,
+    fontFamily: 'PhosphorFill',
+    fontPackage: SuperIconsConfig.packageName,
+  );
 
   /// The `folderSimpleLockFill` icon glyph.
   static const SuperIconData folderSimpleLockFill = IconData(

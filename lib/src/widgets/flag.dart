@@ -23,8 +23,8 @@ class Flag extends StatelessWidget {
     this.borderRadius,
     this.fit = BoxFit.cover,
     this.semanticLabel,
-  }) : _isCircle = false,
-       _fallback = null;
+  })  : _isCircle = false,
+        _fallback = null;
 
   /// Creates a circular flag widget (useful for phone/language pickers).
   const Flag.circle(
@@ -33,11 +33,11 @@ class Flag extends StatelessWidget {
     this.size = 24,
     this.fit = BoxFit.cover,
     this.semanticLabel,
-  }) : width = size,
-       height = size,
-       borderRadius = null,
-       _isCircle = true,
-       _fallback = null;
+  })  : width = size,
+        height = size,
+        borderRadius = null,
+        _isCircle = true,
+        _fallback = null;
 
   const Flag._fallback(
     this._fallback, {
@@ -45,11 +45,11 @@ class Flag extends StatelessWidget {
     this.size = 24,
     this.width,
     this.height,
-  }) : flag = null,
-       borderRadius = null,
-       fit = BoxFit.cover,
-       semanticLabel = null,
-       _isCircle = false;
+  })  : flag = null,
+        borderRadius = null,
+        fit = BoxFit.cover,
+        semanticLabel = null,
+        _isCircle = false;
 
   /// Creates a rectangular flag by two-letter ISO/region code (case-insensitive).
   ///
