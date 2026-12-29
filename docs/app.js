@@ -349,7 +349,19 @@
       btn.role = 'option';
       btn.ariaSelected = String(active);
       btn.className = `dd-item ${active ? 'active' : ''}`;
-      btn.innerHTML = `<span>${label}</span><span class="dd-item-right"><span>${count.toLocaleString()}</span>${active ? '<span>✓</span>' : ''}</span>`;
+      const leftSpan = document.createElement('span');
+      leftSpan.textContent = label;
+      const rightSpan = document.createElement('span');
+      rightSpan.className = 'dd-item-right';
+      const cntSpan = document.createElement('span');
+      cntSpan.textContent = count.toLocaleString();
+      rightSpan.appendChild(cntSpan);
+      if (active) {
+        const chk = document.createElement('span');
+        chk.textContent = '✓';
+        rightSpan.appendChild(chk);
+      }
+      btn.append(leftSpan, rightSpan);
       btn.addEventListener('click', () => setPack(id));
       return btn;
     };
@@ -665,8 +677,21 @@
       img.style.height = '28px';
       els.inspectorPreview.appendChild(img);
 
-      els.ctxBtnPreview.innerHTML = `<img src="${state.assetBase}/flags/${item.code}.svg" style="width:16px;height:12px;border-radius:2px"/> ${item.code.toUpperCase()}`;
-      els.ctxChipPreview.innerHTML = `<img src="${state.assetBase}/flags/${item.code}.svg" style="width:14px;height:10px;border-radius:2px"/> ${item.name}`;
+      const btnImg = document.createElement('img');
+      btnImg.src = `${state.assetBase}/flags/${item.code}.svg`;
+      btnImg.alt = '';
+      btnImg.style.width = '16px';
+      btnImg.style.height = '12px';
+      btnImg.style.borderRadius = '2px';
+      els.ctxBtnPreview.replaceChildren(btnImg, document.createTextNode(` ${item.code.toUpperCase()}`));
+
+      const chipImg = document.createElement('img');
+      chipImg.src = `${state.assetBase}/flags/${item.code}.svg`;
+      chipImg.alt = '';
+      chipImg.style.width = '14px';
+      chipImg.style.height = '10px';
+      chipImg.style.borderRadius = '2px';
+      els.ctxChipPreview.replaceChildren(chipImg, document.createTextNode(` ${item.name}`));
 
       els.insPack.textContent = 'Flags';
       els.insCat.textContent = 'Country Flags';
@@ -696,8 +721,19 @@
       span.textContent = ch;
       els.inspectorPreview.appendChild(span);
 
-      els.ctxBtnPreview.innerHTML = `<span class="glyph" style="font-family:'${item.fontFamily}';font-size:14px">${ch}</span> Continue`;
-      els.ctxChipPreview.innerHTML = `<span class="glyph" style="font-family:'${item.fontFamily}';font-size:13px">${ch}</span> Category`;
+      const btnGlyph = document.createElement('span');
+      btnGlyph.className = 'glyph';
+      btnGlyph.style.fontFamily = `'${item.fontFamily}'`;
+      btnGlyph.style.fontSize = '14px';
+      btnGlyph.textContent = ch;
+      els.ctxBtnPreview.replaceChildren(btnGlyph, document.createTextNode(' Continue'));
+
+      const chipGlyph = document.createElement('span');
+      chipGlyph.className = 'glyph';
+      chipGlyph.style.fontFamily = `'${item.fontFamily}'`;
+      chipGlyph.style.fontSize = '13px';
+      chipGlyph.textContent = ch;
+      els.ctxChipPreview.replaceChildren(chipGlyph, document.createTextNode(' Category'));
 
       els.insPack.textContent = item.className;
       els.insCat.textContent = item.catName;
@@ -747,7 +783,24 @@
       const frag = document.createDocumentFragment();
       for (const [num, name, ver, lic, url] of PACK_LICENSES) {
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${num}</td><td>${name}</td><td><code>${ver}</code></td><td>${lic}</td><td><a href="${url}" target="_blank" rel="noopener">Source ↗</a></td>`;
+        const tdNum = document.createElement('td');
+        tdNum.textContent = num;
+        const tdName = document.createElement('td');
+        tdName.textContent = name;
+        const tdVer = document.createElement('td');
+        const codeEl = document.createElement('code');
+        codeEl.textContent = ver;
+        tdVer.appendChild(codeEl);
+        const tdLic = document.createElement('td');
+        tdLic.textContent = lic;
+        const tdSrc = document.createElement('td');
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Source ↗';
+        tdSrc.appendChild(link);
+        tr.append(tdNum, tdName, tdVer, tdLic, tdSrc);
         frag.appendChild(tr);
       }
       els.licensesTableBody.replaceChildren(frag);
