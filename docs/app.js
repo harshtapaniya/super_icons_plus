@@ -73,7 +73,6 @@
     totalStatsLabel: document.getElementById('totalStatsLabel'),
     searchInput: document.getElementById('searchInput'),
     searchClearBtn: document.getElementById('searchClearBtn'),
-    kbdHint: document.getElementById('kbdHint'),
     tabCategories: document.getElementById('tabCategories'),
     tabPacks: document.getElementById('tabPacks'),
     categoryList: document.getElementById('categoryList'),
@@ -814,7 +813,6 @@
     state.query = '';
     els.searchInput.value = '';
     els.searchClearBtn.classList.add('hidden');
-    els.kbdHint.classList.remove('hidden');
     window.scrollTo({ top: 0, behavior: 'auto' });
     rebuildSidebarAndDropdown();
     applyFilters(false);
@@ -825,7 +823,6 @@
     els.searchInput.addEventListener('input', () => {
       const hasVal = els.searchInput.value.length > 0;
       els.searchClearBtn.classList.toggle('hidden', !hasVal);
-      els.kbdHint.classList.toggle('hidden', hasVal);
 
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
@@ -838,7 +835,6 @@
     els.searchClearBtn.addEventListener('click', () => {
       els.searchInput.value = '';
       els.searchClearBtn.classList.add('hidden');
-      els.kbdHint.classList.remove('hidden');
       state.query = '';
       applyFilters(false);
       els.searchInput.focus();
